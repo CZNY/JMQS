@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>假面骑士图鉴 · 历代作品与万代周边</title>
+  <meta name="description" content="按年代整理假面骑士全部 TV 作品（昭和、平成、令和），提供好看推荐、口碑评分与万代周边产品指南。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo">R</span>
+        <span class="brand-text">假面骑士图鉴<small>KAMEN RIDER ARCHIVE</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#series">作品库</a>
+        <a href="#picks">好看推荐</a>
+        <a href="#products">万代周边</a>
+        <a href="#about">关于</a>
+      </nav>
+      <button class="watchlist-btn" id="videoLibBtn" title="我的本地视频库">
+        <span class="watchlist-icon">🎬</span>
+        <span>视频库</span>
+        <span class="watchlist-count" id="videoLibCount">0</span>
+      </button>
+      <button class="watchlist-btn" id="watchlistBtn" title="我的追番清单">
+        <span class="watchlist-icon">📺</span>
+        <span>追番清单</span>
+        <span class="watchlist-count" id="watchlistCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">1971 — 2026 · 55 周年</div>
+        <h1>假面骑士<span>全集图鉴</span></h1>
+        <p class="hero-lead">从昭和的改造人，到平成的黄金时代，再到令和的新篇章。<br />一部作品一部作品地看，找到属于你的那位骑士。</p>
+        <div class="hero-actions">
+          <a href="#series" class="btn btn-primary">开始探索作品库</a>
+          <a href="#picks" class="btn btn-ghost">看看哪部好看</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statTotal">38</strong><span>部 TV 正作</span></div>
+          <div><strong>3</strong><span>个时代</span></div>
+          <div><strong>55</strong><span>年历史</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-ring"></div>
+        <div class="art-ring art-ring-2"></div>
+        <div class="art-core">R</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品库 -->
+  <section class="section" id="series">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">SERIES ARCHIVE</div>
+          <h2>历代作品库</h2>
+          <p class="section-sub">按年代分类，收录全部 TV 正作。点击卡片查看详情与推荐理由。</p>
+        </div>
+      </div>
+
+      <!-- 筛选栏 -->
+      <div class="filter-bar">
+        <div class="era-tabs" id="eraTabs">
+          <button class="era-tab active" data-era="all">全部作品</button>
+          <button class="era-tab" data-era="showa">昭和 <span>1971-1989</span></button>
+          <button class="era-tab" data-era="heisei">平成 <span>2000-2019</span></button>
+          <button class="era-tab" data-era="reiwa">令和 <span>2019-至今</span></button>
+          <button class="era-tab" data-era="watching">我的追番 <span id="watchingTabCount">0</span></button>
+        </div>
+        <div class="filter-tools">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="搜索作品名 / 骑士 / 关键词" />
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="排序">
+            <option value="year-asc">年份从早到晚</option>
+            <option value="year-desc">年份从晚到早</option>
+            <option value="rating-desc">评分从高到低</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="era-intro" id="eraIntro"></div>
+      <div class="series-grid" id="seriesGrid"></div>
+      <div class="empty-state hidden" id="emptyState">没有找到匹配的作品，换个关键词试试。</div>
+    </div>
+  </section>
+
+  <!-- 好看推荐 -->
+  <section class="section picks-section" id="picks">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">CURATED PICKS</div>
+          <h2>哪部好看？</h2>
+          <p class="section-sub">按口味精选，帮你快速找到最适合自己的那一部。</p>
+        </div>
+      </div>
+      <div class="picks-grid" id="picksGrid"></div>
+
+      <!-- 排行榜 -->
+      <div class="ranking-wrap">
+        <div class="ranking-head">
+          <h3>🏆 口碑排行榜</h3>
+          <span>基于社区评分（豆瓣等）综合整理，仅供参考</span>
+        </div>
+        <div class="ranking-list" id="rankingList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 万代周边 -->
+  <section class="section products-section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">BANDAI COLLECTION</div>
+          <h2>万代假面骑士产品</h2>
+          <p class="section-sub">从入门食玩到收藏级腰带，找到适合你的周边。</p>
+        </div>
+      </div>
+      <div class="product-filters" id="productFilters">
+        <button class="product-filter active" data-cat="all">全部产品</button>
+        <button class="product-filter" data-cat="belt">变身腰带</button>
+        <button class="product-filter" data-cat="figure">可动手办</button>
+        <button class="product-filter" data-cat="csm">收藏级</button>
+        <button class="product-filter" data-cat="model">模型拼装</button>
+        <button class="product-filter" data-cat="candy">食玩盒蛋</button>
+        <button class="product-filter" data-cat="daily">生活周边</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="product-note">
+        <strong>购买提示</strong>
+        <p>价格为市场参考区间，会随型号、渠道和发售时间波动。购买时请认准万代正品与正规渠道；限定款、会场款溢价较高，量力而行。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-card">
+        <div class="about-icon">ℹ️</div>
+        <div>
+          <h3>关于本站</h3>
+          <p>本站是假面骑士爱好者整理的作品与周边资料站，便于按年代查找作品、了解口碑、认识万代产品。作品数据以官方公开信息为准，评分来自豆瓣等社区平台的综合参考，不代表官方排名。</p>
+          <p class="about-small">「假面骑士」相关商标与著作权归石森章太郎、东映株式会社及万代所有。本站仅作资料整理与爱好者交流之用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        <span class="brand-logo">R</span>
+        <span>假面骑士图鉴</span>
+      </div>
+      <p>数据更新至 2026 年 12 月 · 平成 / 令和作品信息以官方公布为准</p>
+    </div>
+  </footer>
+
+  <!-- 追番清单抽屉 -->
+  <div class="drawer-overlay hidden" id="drawerOverlay">
+    <aside class="drawer" id="watchlistDrawer">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-eyebrow">MY WATCHLIST</div>
+          <h2>📺 我的追番清单</h2>
+          <p>保存在本机浏览器，刷新不丢失</p>
+        </div>
+        <button class="drawer-close" id="drawerClose" aria-label="关闭">✕</button>
+      </div>
+      <div class="drawer-filters" id="drawerFilters">
+        <button class="drawer-filter active" data-status="all">全部</button>
+        <button class="drawer-filter" data-status="want">想看</button>
+        <button class="drawer-filter" data-status="doing">在看</button>
+        <button class="drawer-filter" data-status="done">看完</button>
+      </div>
+      <div class="drawer-stats" id="drawerStats"></div>
+      <div class="drawer-list" id="drawerList"></div>
+      <div class="drawer-foot">
+        <button class="drawer-export" id="drawerExport">📋 复制清单</button>
+        <button class="drawer-clear" id="drawerClear">清空清单</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 本地视频库抽屉 -->
+  <div class="drawer-overlay hidden" id="videoLibOverlay">
+    <aside class="drawer" id="videoLibDrawer">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-eyebrow">LOCAL VIDEO LIBRARY</div>
+          <h2>🎬 我的本地视频库</h2>
+          <p>视频只保存在这台设备的浏览器里，不会上传</p>
+        </div>
+        <button class="drawer-close" id="videoLibClose" aria-label="关闭">✕</button>
+      </div>
+      <div class="video-lib-info" id="videoLibInfo"></div>
+      <div class="server-config">
+        <div class="server-config-head">
+          <span>☁️ 家庭服务器（跨设备同步）</span>
+          <span class="server-status" id="serverStatus">未配置</span>
+        </div>
+        <div class="server-config-row">
+          <input type="text" id="serverUrlInput" placeholder="https://你的名字.ts.net:8080" />
+          <button id="serverSaveBtn">保存并连接</button>
+        </div>
+        <p class="server-hint" id="serverHint">在家里的电脑装 Tailscale 并启动视频服务器后，把地址填到这里。视频上传后，换手机打开同一个网页就能看。</p>
+      </div>
+      <label class="video-add-btn" for="globalVideoInput">＋ 导入本地视频文件</label>
+      <input type="file" id="globalVideoInput" accept="video/*" multiple hidden />
+      <div class="drawer-list" id="videoLibList"></div>
+      <div class="drawer-foot">
+        <span class="video-lib-note">仅播放你依法拥有的视频文件。本站不提供、不存储任何盗版片源。</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 本地播放器 -->
+  <div class="video-player-overlay hidden" id="videoPlayerOverlay">
+    <div class="video-player-panel" role="dialog" aria-modal="true" aria-label="本地视频播放器">
+      <div class="video-player-head">
+        <div>
+          <div class="drawer-eyebrow">LOCAL PLAYER</div>
+          <h3 id="videoPlayerTitle">本地播放</h3>
+        </div>
+        <button class="modal-close" id="videoPlayerClose" aria-label="关闭">✕</button>
+      </div>
+      <video id="localVideoPlayer" controls playsinline preload="metadata"></video>
+      <div class="video-player-foot" id="videoPlayerMeta"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
